@@ -1,0 +1,55 @@
+% addpath(genpath(pwd)); % <-- togli il % se gli script stanno in una sottocartella
+
+clear; clc;
+
+
+
+% ====== CAMBIA SOLO QUESTI DATI ALL'ESAME ======
+
+% Matrice archi G = [partenza, arrivo]
+
+G = [
+
+    1  2;
+
+    1  3;
+
+    2  3;
+
+    2  4;
+
+    2  6;
+
+    3  4;
+
+    3  5;
+
+    3  6;
+
+    4  6;
+
+    5  6;
+
+];
+
+
+
+% Costi c (vettore colonna, stesso ordine delle righe di G)
+
+c = [8; 8; 4; 3; 4; 8; 9; 7; 4; 8];
+
+
+
+start   = 1;       % nodo radice dell'albero dei cammini minimi
+
+n       = 6;       % numero di nodi (puoi lasciare [] per calcolo automatico)
+
+disegna = false;   % metti true se vuoi aprire anche la figura grafica dell'albero T
+
+% ===============================================
+
+
+
+% Esegue Dijkstra passo-passo + soluzione completa in termini di flusso su reti
+
+res = Dijkstra_MIGLIORATO(c, G, start, n, disegna);

@@ -1,0 +1,29 @@
+% addpath(genpath(pwd)); % <-- togli il % se gli script stanno in una sottocartella
+clear; clc;
+syms x1 x2
+
+% ====== CAMBIA SOLO QUESTI DATI ALL'ESAME ======
+f = -2*x1^2 - x2^2 + 4*x1 + 2*x2;
+
+% Vincoli SEMPRE in forma Ax <= b (se hai >= moltiplica riga e b per -1)
+A = [
+    -1   0;
+     0  -1;
+     1   2;
+    -2  -1;
+];
+b = [0; 0; 8; -2];     % <-- usa sempre il ; (vettore colonna)
+
+xk = [0; 3];           % punto iniziale ammissibile
+iter = 1;              % numero di passi richiesti
+x_test = [1; 1];       % punto della domanda finale ("è la soluzione ottima?")
+% ===============================================
+
+% 1) Gradiente Proiettato (massimo)
+res_gp = GradienteProiettato_MIGLIORATO(f, A, b, xk, iter, 'max', false);
+
+% 2) Frank-Wolfe (massimo)
+res_fw = FrankWolfeMax_MIGLIORATO(f, A, b, xk, iter, false);
+
+% 3) Verifica LKKT completa (1° e 2° ordine + direzioni) sul punto finale
+info_lkkt = verificaLKKT(f, A, b, x_test);
